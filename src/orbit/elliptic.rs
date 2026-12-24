@@ -873,7 +873,7 @@ pub fn aph_dist(a: f64, ecc: f64) -> f64 {
 /// * `semimaj_ax`: Semimajor axis of the orbit *| in AU*
 #[inline(always)]
 pub fn mn_motion(semimaj_ax: f64) -> f64 {
-    consts::GAUSS_GRAV / semimaj_ax.powf(1.5)
+ consts::GAUSS_GRAV/(semimaj_ax*semimaj_ax.sqrt())
 }
 
 /// Computes the time of passage of a body through a node of an elliptic
